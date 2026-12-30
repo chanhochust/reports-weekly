@@ -153,6 +153,20 @@ Hai hệ tọa độ khác nhau ở hai điểm: gốc nằm ở hai chỗ, và 
 | **Ma trận xoay R** | Ma trận 3 × 3 | Tính toán |
 | **Quaternion** | 4 số (w, x, y, z) | Lưu trong file, nuScenes dùng cách này |
 
+**Ma trận xoay (rotation matrix).** Có ba phép xoay cơ bản, mỗi phép quay quanh một trục và có một ma trận tương ứng:
+
+![Ba phép xoay roll, pitch, yaw quanh các trục x, y, z và ma trận tương ứng](image/33_ma_tran_xoay.png)
+
+*Ba phép xoay cơ bản và ma trận tương ứng. Mũi tên cong chỉ chiều dương theo quy tắc bàn tay phải: ngón cái chỉ dọc trục, các ngón còn lại cuộn theo chiều xoay.*
+
+Khi xoay theo cả ba trục, ma trận R là tích của ba ma trận trên. Quy ước thường dùng cho xe:
+
+$$
+R = R_z(\psi)\,R_y(\theta)\,R_x(\phi)
+$$
+
+Ma trận đứng bên phải tác động lên điểm trước, nên thứ tự là roll, pitch rồi yaw, đều quanh các trục gốc cố định. Đổi thứ tự nhân thì ra kết quả khác, vì vậy khi dùng ba góc phải biết chúng theo quy ước nào.
+
 Cách đọc ma trận R: **mỗi cột của R là một trục của cảm biến, viết theo tọa độ của ego**. Nhân R với một điểm là viết lại điểm đó theo hướng trục của ego.
 
 Muốn xoay ngược lại thì dùng ma trận chuyển vị của R, vì với ma trận xoay R⁻¹ = Rᵀ.
